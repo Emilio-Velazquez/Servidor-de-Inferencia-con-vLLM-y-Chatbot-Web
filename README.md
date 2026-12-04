@@ -176,7 +176,7 @@ Interpretación:
 Limitaciones de estas pruebas: son cinco pruebas con una sola redacción cada una, una sola ejecución por modelo, sin repeticiones y sin visualizar pesos de atención. No se evaluó de forma sistemática la ventana de contexto; su límite (4096 tokens) y el recorte automático del historial en la GUI se describen en las secciones 4 y 8.
 
 ## 8. Limitaciones
-* Capacidad de memoria: entorno acotado a los 8 GB de VRAM de la GPU para laptop; con el 1.5B activo y GPU_UTIL 0.7, nvidia-smi reportó 5947 MiB de 8151 MiB en uso en total, incluyendo aproximadamente 1.6 GB que ya ocupaban Windows y otras aplicaciones antes de iniciar vLLM (medido en el diagnóstico inicial), dejando escaso margen para modelos de mayor envergadura sin cuantización agresiva.
+* Capacidad de memoria: entorno estrictamente limitado a una cantidad de VRAM de la GPU; con el 1.5B activo y GPU_UTIL 0.7, nvidia-smi reportó 5947 MiB, incluyendo aproximadamente 1.6 GB que ya ocupaban Windows y otras aplicaciones antes de iniciar vLLM (medido en el diagnóstico inicial), dejando escaso margen para modelos de mayor envergadura sin cuantización agresiva.
 * Tamaño de contexto: el servidor está acotado operativamente a 4096 tokens (`MAX_MODEL_LEN`), inferior al contexto nativo de 32768 tokens para reservar memoria suficiente para el KV cache de múltiples peticiones concurrentes.
 * Fidelidad conceptual: los modelos compactos exhiben menor seguimiento fino de directivas complejas y mayor tasa de alucinación semántica.
 * Seguridad de red: no se cuenta con autenticación, control de acceso por roles ni cifrado TLS, operando estrictamente en el espacio de loopback local (`127.0.0.1`).
@@ -212,6 +212,3 @@ Limitaciones de estas pruebas: son cinco pruebas con una sola redacción cada un
 * `gui/static/app.js`: lógica cliente del chatbot (consumo de SSE, poda de contexto, métricas y UI).
 * `gui/static/index.html`: maquetación de la interfaz gráfica web y panel de configuración.
 * `gui/static/style.css`: hoja de estilos CSS para diseño visual responsivo.
-
-## 10. Proceso
-El proyecto se construyó por fases con el agente de código agy. Las especificaciones y prompts de cada fase se redactaron y auditaron con un asistente de IA (Claude, de Anthropic) y fueron enviados y revisados por el estudiante, que ejecutó y comprobó cada entrega en su equipo.
