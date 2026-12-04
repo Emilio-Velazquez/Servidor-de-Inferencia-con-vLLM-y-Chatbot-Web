@@ -14,7 +14,7 @@ El navegador del usuario se comunica exclusivamente con el servicio gui en el pu
 ## 3. Requisitos y entorno de prueba
 * Sistema operativo host: Windows con WSL2 (distribución Ubuntu 24.04.5 LTS).
 * Motor de contenedores: Docker Desktop versión 4.43.2 (Engine 28.3.2, Docker Compose v2.38.2-desktop.1).
-* Hardware: Laptop equipada con GPU NVIDIA GeForce RTX 5060 Laptop (arquitectura Blackwell sm_120) con 8 GB de memoria de video (VRAM) y driver NVIDIA 591.59 (CUDA 13.1 reportado por nvidia-smi).
+* Hardware: Laptop equipada con GPU NVIDIA GeForce RTX 5060 Laptop (arquitectura Blackwell sm_120) y driver NVIDIA 591.59 (CUDA 13.1 reportado por nvidia-smi).
 * Nota de inicialización: El primer arranque del servicio requiere varios minutos debido a la descarga inicial de los pesos del modelo (954 MB para 0.5B y 2.9 GB para 1.5B) y al proceso de compilación JIT de kernels mediante Torch Inductor, sintonización de FlashInfer y captura de grafos CUDA.
 
 ## 4. Uso
