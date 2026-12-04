@@ -1,0 +1,1 @@
+{"status":"ok","model":"qwen","max_model_len":4096}

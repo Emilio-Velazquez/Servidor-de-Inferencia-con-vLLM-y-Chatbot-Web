@@ -1,0 +1,47 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: vllm
+    ports:
+      - "127.0.0.1:8000:8000"
+    ipc: host
+    volumes:
+      # cache de modelos para no descargar cada vez
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    command: >
+      ${MODEL_NAME}
+      --served-model-name ${MODEL_ALIAS}
+      --dtype auto
+      --max-model-len ${MAX_MODEL_LEN}
+      --gpu-memory-utilization ${GPU_UTIL}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 300s
+
+  gui:
+    build: ./gui
+    container_name: gui
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - VLLM_URL=http://vllm:8000
+      - MODEL_ALIAS=${MODEL_ALIAS}
+    depends_on:
+      vllm:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

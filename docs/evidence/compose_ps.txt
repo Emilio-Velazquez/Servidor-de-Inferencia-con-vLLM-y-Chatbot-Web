@@ -1,0 +1,3 @@
+NAME      IMAGE                     COMMAND                  SERVICE   CREATED             STATUS                       PORTS
+gui       p3-vllm-gui               "uvicorn app:app --h…"   gui       2 minutes ago       Up 2 minutes (healthy)       127.0.0.1:8080->8080/tcp
+vllm      vllm/vllm-openai:latest   "vllm serve Qwen/Qwe…"   vllm      About an hour ago   Up About an hour (healthy)   127.0.0.1:8000->8000/tcp

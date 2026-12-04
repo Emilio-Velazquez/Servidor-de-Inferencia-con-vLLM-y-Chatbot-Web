@@ -1,0 +1,34 @@
+Prueba 1a_referencia_grande:
+El trofeo no cabe en el bolso porque es demasiado grande. ¿Qué es demasiado grande?
+En este contexto, "demasiado grande" se refiere al tamaño del trofeo en sí mismo. El trofeo es tan grande que no puede ser llevado o guardado en un bolso comúnmente utilizado para objetos más pequeños y manejables.
+
+La frase sugiere que el trofeo es de tal magnitud que resulta inapropiado o imposible de transportar con facilidad. Esto podría implicar que:
+
+1. Es una pieza única o especial.
+2. Tiene un significado cultural o histórico importante.
+3. Está hecho
+
+Prueba 1b_referencia_pequeno:
+El trofeo no cabe en el bolso porque es demasiado pequeño. ¿Qué es demasiado pequeño?
+En este contexto, "demasiado pequeño" se refiere al tamaño del trofeo en sí mismo. El trofeo está tan grande que no puede ser llevado o guardado en un bolso comúnmente utilizado para objetos pequeños y manejables.
+
+La frase sugiere que el trofeo es tan grande como para requerir un contenedor más grande o especializado para su transporte o almacenamiento. Por ejemplo, podría ser una medalla de honor muy grande, un trofeo deportivo gigante, o cualquier otro objeto que sea demasiado grande para guardar normal
+
+Prueba 2_polisemia_banco:
+¿Qué significa 'banco' en cada frase? 1) Me senté en el banco del parque a leer. 2) Fui al banco a pedir un préstamo.
+Claro, aquí tienes la explicación de cada frase:
+
+1) "Me senté en el banco del parque a leer."
+   - En esta frase, "bancos" se refiere a los bancos o estaciones de tren que están ubicadas en parques públicos para permitir a los pasajeros descansar y tomar café mientras esperan su tren.
+
+2) "Fui al banco a pedir un préstamo."
+   - Aquí, "bancos" se refiere a las instituciones financieras donde los ciudadanos pueden solicitar préstamos
+
+Prueba 4_posicion_lista:
+Lista: manzana, perro, silla, nube, lápiz, mesa. ¿Qué palabra va justo antes de 'nube' y cuál es la quinta de la lista?
+La palabra que va justo antes de "nube" en la lista es "silla". La quinta palabra de la lista es también "silla".
+
+Prueba 5_patron:
+Completa solo lo que falta siguiendo el patrón: uno=ZX1, dos=ZX2, tres=ZX3, cuatro=?, cinco=?
+cincuenta=ZX5, sesenta=ZX6
+

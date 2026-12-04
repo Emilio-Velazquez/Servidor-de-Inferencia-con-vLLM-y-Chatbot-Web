@@ -1,0 +1,34 @@
+Prueba 1a_referencia_grande:
+El trofeo no cabe en el bolso porque es demasiado grande. ¿Qué es demasiado grande?
+En este contexto, "trompeo" se refiere a un objeto que es demasiado grande para ser llevado o almacenado en un lugar común. En este caso, el trofeo podría referirse a una medalla o un logotipo que es demasiado grande para ser llevada por un jugador de fútbol o otro deporte.
+
+La pregunta sugiere que el trofeo es demasiado grande para su tamaño normal y que no puede ser almacenado o transportado fácilmente. Esto podría implicar que el trofeo es muy grande para la mayoría
+
+Prueba 1b_referencia_pequeno:
+El trofeo no cabe en el bolso porque es demasiado pequeño. ¿Qué es demasiado pequeño?
+En la frase "El trofeo no cabe en el bolso porque es demasiado pequeño", "trofeo" se refiere a un objeto de honor o premio que se puede llevar con el bolsillo. La frase sugiere que el trofeo es tan pequeño que no puede ser llevado en el bolsillo.
+
+La pregunta específica es: ¿Qué es demasiado pequeño? Esta respuesta podría ser:
+
+- Un objeto que es muy pequeño para su tamaño.
+- Una cantidad de dinero que es muy pequeña para su valor.
+- Un producto que es muy pequeño para su precio
+
+Prueba 2_polisemia_banco:
+¿Qué significa 'banco' en cada frase? 1) Me senté en el banco del parque a leer. 2) Fui al banco a pedir un préstamo.
+En cada frase, "banco" se refiere a una institución financiera o de servicios financieros que proporciona servicios como almacenamiento de dinero, préstamos, transferencias bancarias y otras operaciones financieras.
+
+1) "Me senté en el banco del parque a leer."
+   En este caso, "banco" se refiere a la institución financiera que proporciona servicios de almacenamiento de dinero para los usuarios del parque.
+
+2) "Fui al banco a pedir un préstamo."
+   En este caso, "banco" se refiere
+
+Prueba 4_posicion_lista:
+Lista: manzana, perro, silla, nube, lápiz, mesa. ¿Qué palabra va justo antes de 'nube' y cuál es la quinta de la lista?
+La palabra que va justo antes de "nube" en la lista es "manzana". La quinta palabra en la lista es "silla".
+
+Prueba 5_patron:
+Completa solo lo que falta siguiendo el patrón: uno=ZX1, dos=ZX2, tres=ZX3, cuatro=?, cinco=?
+Lo siento, pero necesito más contexto para completar la pregunta correctamente. La estructura de las letras parece ser una serie de números o palabras, pero no tengo información sobre qué se espera como resultado. Si puedes proporcionar más detalles o reemplazar los espacios con un número específico, estaré encantado de ayudarte a completar la pregunta.
+

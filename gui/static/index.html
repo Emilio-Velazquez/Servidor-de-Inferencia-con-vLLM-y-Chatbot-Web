@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat vLLM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- cabecera principal -->
+    <header class="app-header">
+      <div class="header-inner">
+        <h1 class="app-title">Chat vLLM</h1>
+        <div class="header-controls">
+          <div id="server-status" class="status-pill status-checking" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Comprobando...</span>
+          </div>
+          <button id="btn-new-chat" class="btn-header" type="button">Nuevo chat</button>
+          <button id="btn-toggle-settings" class="btn-header" type="button" aria-expanded="false" aria-controls="settings-panel">Ajustes</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- area central de conversacion -->
+    <main class="chat-area">
+      <div class="chat-column">
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+        <div id="chat-scroll" class="chat-scroll">
+          <!-- estado vacio con sugerencias -->
+          <section id="empty-state" class="empty-state" aria-label="Sugerencias iniciales">
+            <h2 class="empty-title">¿En qué te ayudo?</h2>
+            <div class="chips-grid">
+              <button type="button" class="chip-btn">Explícame qué es la atención en un transformer con una analogía</button>
+              <button type="button" class="chip-btn">Resume en tres frases qué es vLLM</button>
+              <button type="button" class="chip-btn">Dame tres ideas para estudiar para un examen</button>
+              <button type="button" class="chip-btn">Escribe un poema corto sobre el mar</button>
+            </div>
+          </section>
+
+          <div id="messages-container" class="messages-container" aria-live="polite"></div>
+        </div>
+
+        <!-- compositor inferior -->
+        <div class="composer-wrap">
+          <div class="composer-box">
+            <textarea id="user-input" class="composer-input" rows="1" placeholder="Escribe un mensaje... (Enter envía, Shift+Enter salto de línea)" aria-label="Mensaje"></textarea>
+            <button id="btn-send" class="btn-circle btn-send" type="button" aria-label="Enviar mensaje">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+            <button id="btn-stop" class="btn-circle btn-stop hidden" type="button" aria-label="Detener generación">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- fondo semitransparente para el cajon lateral -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- cajon lateral de ajustes -->
+  <aside id="settings-panel" class="settings-drawer" aria-label="Ajustes del modelo" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Ajustes</h2>
+      <button id="btn-close-settings" class="btn-close" type="button" aria-label="Cerrar ajustes">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="setting-group">
+        <label for="role-preset">Rol</label>
+        <select id="role-preset" class="setting-control">
+          <option value="asistente">Asistente</option>
+          <option value="tutor">Tutor de atención</option>
+          <option value="pirata">Pirata</option>
+          <option value="amiga">Amiga</option>
+          <option value="personalizado">Personalizado</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="system-prompt">Prompt del sistema</label>
+        <textarea id="system-prompt" class="setting-control" rows="4">Eres un asistente útil. Responde en español de forma clara y concisa.</textarea>
+        <p id="role-change-note" class="setting-note hidden">Cambiar el rol no borra el historial. Pulsa Nuevo chat para empezar desde cero.</p>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <label for="temperature">Temperatura</label>
+          <span id="val-temperature" class="setting-value">0.70</span>
+        </div>
+        <input type="range" id="temperature" min="0" max="2" step="0.05" value="0.7">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <label for="top-p">Top P</label>
+          <span id="val-top-p" class="setting-value">0.80</span>
+        </div>
+        <input type="range" id="top-p" min="0.05" max="1" step="0.05" value="0.8">
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <label for="max-tokens">Tokens máximos</label>
+          <span id="val-max-tokens" class="setting-value">256</span>
+        </div>
+        <input type="range" id="max-tokens" min="1" max="1024" step="1" value="256">
+      </div>
+    </div>
+  </aside>
+
+  <!-- plantilla svg para el avatar del modelo -->
+  <template id="model-avatar-template">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="6" width="16" height="12" rx="3"></rect>
+      <circle cx="9.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="14.5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+      <line x1="12" y1="3" x2="12" y2="6"></line>
+    </svg>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
